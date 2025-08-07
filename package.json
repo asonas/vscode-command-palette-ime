@@ -1,0 +1,61 @@
+{
+  "name": "vscode-command-palette-ime",
+  "displayName": "Command Palette IME",
+  "description": "Automatically switch to English IME when opening command palette",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commandPaletteIme.showCommandPalette",
+        "title": "Show Command Palette with IME Switch"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "commandPaletteIme.showCommandPalette",
+        "key": "cmd+shift+p",
+        "mac": "cmd+shift+p"
+      }
+    ],
+    "configuration": {
+      "title": "Command Palette IME",
+      "properties": {
+        "commandPaletteIme.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic IME switching when opening command palette"
+        },
+        "commandPaletteIme.targetInputSource": {
+          "type": "string",
+          "default": "com.apple.keylayout.US",
+          "description": "Target input source ID to switch to (e.g., com.apple.keylayout.US)"
+        },
+        "commandPaletteIme.inputSourceSelectorPath": {
+          "type": "string",
+          "default": "InputSourceSelector",
+          "description": "Path to InputSourceSelector command"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  }
+}
